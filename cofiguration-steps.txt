@@ -1,0 +1,45 @@
+1.Generate cluster ID
+   kafka-storage.bat random-uuid
+   store the generated UUID in a separate file to configure the id in every Node    
+
+2.Prepare Server.properties file
+   server.properties
+   ================
+    1.copy the server.properties from config folder of kafka server
+	2. make sure the following properties are there in file
+      	process.roles=broker,controller
+		node.id=1
+		controller.quorum.bootstrap.servers=localhost:9093
+        controller.quorum.voters=1@localhost:9093,2@localhost:9096
+		
+    3.add log file location
+	    log.dirs=C:/Users/SAS/Documents/kflog1
+   
+   server-2.properties
+   ================
+    1.copy the server.properties from config folder of kafka server
+	
+	2. update the following properties are there in file
+      	
+		node.id=2
+		controller.quorum.bootstrap.servers=localhost:9096
+        controller.quorum.voters=1@localhost:9093,2@localhost:9096
+		
+    3.add log file location
+	    log.dirs=C:/Users/SAS/Documents/kflog2
+		
+3.Generate Meta Data for Nodes
+    kafka-storage.bat format -t <UUID> -c C:\kf2\server.properties
+	kafka-storage.bat format -t <UUID> -c C:\kf2\server-2.properties
+	
+      NOTE : --standard argument should not passed for multi-node cluster	
+	  Make sure meta.properties file created in the log file locations
+
+4.Start the Servers
+    kafka-server-start.bat C:\kf2\server.properties
+    kafka-server-start.bat C:\kf2\server-1.properties
+    
+	Make sure both the servers connect to each other by checking logs in the command prompt
+	
+5.Generate  topic with 2 replica
+    kafka-topics.bat --create --bootstrap-server localhost:9092 --replication-factor 2 --partitions 2 --topic test	

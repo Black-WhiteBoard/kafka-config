@@ -1,0 +1,66 @@
+download
+======== 
+  https://kafka.apache.org/downloads
+  
+
+
+commands
+========
+
+  Add Name for Command Prompt
+          title server-1
+  start zooker : 
+         zookeeper-server-start.bat C:\s\kafka_2.12-3.5.0\config\zookeeper.properties
+  start kafka  : 
+         kafka-server-start.bat C:\s\kafka_2.12-3.5.0\config\server.properties
+
+  create nw topic : 
+           kafka-topics.bat --create --bootstrap-server localhost:9092 --replication-factor 1 --partitions 1 --topic test
+  topic list :
+        kafka-topics.bat --list --bootstrap-server localhost:9092
+  consume from topic : 
+            kafka-console-consumer.bat --broker-list localhost:9092 --topic order
+  publish to topic :
+          kafka-console-producer.bat --broker-list localhost:9092 --topic order  
+
+  alter retention time : 
+             kafka-configs.bat --bootstrap-server localhost:9092 --entity-type topics --entity-name order --alter --add-config retention.ms=1000
+
+  find brokers in a cluster : 
+           kafka-configs.bat --bootstrap-server localhost:9092 --describe --entity-type brokers
+
+  find kafka cluster id 
+         kafka-cluster.bat cluster-id --bootstrap-server localhost:9092
+
+ find kafka version 
+        kafka-broker-api-versions.bat --version
+
+  
+
+
+
+
+References
+==========
+
+   1. https://www.learningjournal.guru/article/kafka/installing-kafka-on-windows/
+   2. https://stackoverflow.com/questions/16821784/input-line-is-too-long-error-in-bat-file
+   3.https://stackoverflow.com/questions/69297020/exception-in-thread-main-joptsimple-unrecognizedoptionexception-zookeeper-is
+
+
+
+Errors
+=============
+
+ERROR Exiting Kafka due to fatal exception (kafka.Kafka$)
+java.lang.RuntimeException: No readable meta.properties files found.
+
+ Solution 
+     cmd> kafka-storage.bat random-uuid
+          Copy the UUID from Console
+ 
+     cmd> kafka-storage.bat format -t <UUID> -c config/server.properties --standalone (SINGLE NODE CLUSTER)
+     cmd> kafka-storage.bat format -t <UUID> -c config/server.properties (MULTI NODE CLUSTER)
+
+
+
