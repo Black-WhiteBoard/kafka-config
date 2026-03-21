@@ -1,0 +1,7 @@
+{
+  "version":1,
+  "partitions":[
+  {"topic":"products-topic","partition":0,"replicas":[1,2,3]},
+  {"topic":"products-topic","partition":1,"replicas":[1,2,3]}
+  ]
+}
