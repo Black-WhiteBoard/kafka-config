@@ -48,10 +48,12 @@ kafka-server-start.bat C:\kf2\server-3.properties
 
 kafka-storage.bat format -t tsPZyZIYSX2iFFuoOIBgYg -c C:\kf2\server-3.properties
 kafka-storage.bat format -t tsPZyZIYSX2iFFuoOIBgYg -c C:\kf2\server-2.properties
-kafka-storage.bat format -t tsPZyZIYSX2iFFuoOIBgYg -c C:\kf2\server-1.properties  
+kafka-storage.bat format -t tsPZyZIYSX2iFFuoOIBgYg -c C:\kf2\server-1.properties
+
+java -Dspring.config.additional-location=C:\kf2\application-local.yml --add-opens java.rmi/javax.rmi.ssl=ALL-UNNAMED -jar C:\kf2\api-v1.4.2.jar  
 
 
-
+WElcocme
 
 References
 ==========
